@@ -1,0 +1,7 @@
+Source:   https://github.com/Jakeschincariol/instagram-agent-skill  (skills: ig-reel, ig-human, ig-caption)
+Upstream: main @ d03c56bb598be770c60b201f94237e5d1a4268a6 (2026-09-13), copied from a local install
+Licence:  MIT (LICENSE in this folder)
+Files, all unchanged:
+  ig-reel     hookscore.py, beats.py, hooks.json
+  ig-human    humanize.py, detect.py, slop.json
+  ig-caption  caption.py

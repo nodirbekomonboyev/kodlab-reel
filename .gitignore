@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# this PC's paths
+local.md
+
+# brand files stay on this PC; only the empty example is shared
+brands/*
+!brands/_example/
+
+# python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+.DS_Store

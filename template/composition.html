@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>{{NAME}} — reel</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+/* brand tokens: take them from business.md's Visual section (defaults = Kodlab) */
+:root{--primary:#0b4f6c;--accent:#fca311;--ink:#072e3f;--text:#3d5663;--muted:#5b7380;--border:#e3eaee;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Onest,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.dark{background-color:var(--ink);background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.4px),radial-gradient(900px 760px at 88% 14%,rgba(252,163,17,.17),transparent 62%),radial-gradient(1100px 900px at 0% 100%,rgba(11,79,108,.85),transparent 62%);background-size:44px 44px,100% 100%,100% 100%}
+.light{background-color:#fff;background-image:radial-gradient(rgba(7,46,63,.075) 2px,transparent 2.4px),radial-gradient(760px 640px at 8% 8%,rgba(126,192,216,.45),transparent 66%),radial-gradient(760px 640px at 96% 4%,rgba(252,163,17,.26),transparent 66%);background-size:40px 40px,100% 100%,100% 100%}
+.abs{position:absolute}
+.center{left:0;width:1080px;text-align:center}
+.edge{position:absolute;left:0;width:1080px;height:12px;background:linear-gradient(90deg,var(--accent),#ffc35a 50%,var(--accent));box-shadow:0 0 40px rgba(252,163,17,.7);z-index:9}
+.white{color:#fff}.acc{color:var(--accent)}
+.h1{font-weight:700;font-size:104px;line-height:1.04;letter-spacing:-.035em}
+.h2{font-weight:700;font-size:84px;line-height:1.06;letter-spacing:-.03em}
+.kbtn{display:inline-flex;align-items:center;gap:22px;padding:34px 66px;border-radius:999px;background:var(--accent);color:var(--ink);font-size:62px;font-weight:700;box-shadow:0 18px 50px rgba(252,163,17,.45)}
+.ksub{font-size:38px;font-weight:500;color:var(--text)}
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:99}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 HOOK: the card is up at frame 1, the payoff pops on the key word -->
+  <section class="scene dark" id="s1">
+    <div class="abs h1 white" id="s1h1" style="left:90px;top:262px">{{HOOK CARD}}</div>
+    <div class="abs h1 acc" id="s1h2" style="left:90px;top:384px">{{PAYOFF}}</div>
+  </section>
+
+  <!-- ... body scenes: one idea per beat, the frame changes every line ... -->
+
+  <!-- LAST: CTA -->
+  <section class="scene light" id="s9">
+    <div class="edge" id="s9edge"></div>
+    <div class="abs center h1" id="s9h1" style="top:330px">{{CTA LINE}}</div>
+    <div class="abs center" id="s9logo" style="top:560px"><img src="../assets/logo.svg" style="height:104px;display:inline-block" onerror="this.style.display='none'"></div>
+    <div class="abs center" id="s9btn" style="top:720px"><span class="kbtn" id="kbtn">{{kodlab.uz}}</span></div>
+    <div class="abs center ksub" id="s9sub" style="top:910px">{{Bepul konsultatsiya · 20 daqiqa}}</div>
+    <div class="abs" id="ripple" style="width:140px;height:140px;border-radius:50%;border:6px solid rgba(252,163,17,.9)"></div>
+  </section>
+
+  <div id="guides">
+    <div style="position:absolute;left:0;top:0;width:1080px;height:250px;background:rgba(255,0,80,.28)"></div>
+    <div style="position:absolute;left:0;top:1440px;width:1080px;height:480px;background:rgba(255,0,80,.28)"></div>
+    <div style="position:absolute;left:850px;top:960px;width:230px;height:480px;background:rgba(255,0,80,.28)"></div>
+  </div>
+</div>
+
+<script>
+// ---------- timing ----------
+const B = 60 / 114.84, FPS = 30, DUR = 25.0, WIPE = B / 2;   // DUR = beats.json durationSec
+const S9 = 39.5 * B;                                         // scene starts on the music grid (n * B)
+// word times (absolute seconds) copied from voice/beats.json after stage 3
+const W = { key: 2.88, cta: 21.72, brand: 22.64, domain: 23.28, last: 23.68 };
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const cl = x => Math.max(0, Math.min(1, x));
+const P = (t, a, d) => cl((t - a) / d);
+const E = {
+  out: p => 1 - Math.pow(1 - p, 3),
+  inout: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  back: p => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); }
+};
+const hump = p => Math.sin(Math.PI * cl(p));
+const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const typed = (s, t, t0, dt) => s.slice(0, Math.max(0, Math.min(s.length, Math.floor((t - t0) / dt) + 1)));
+
+// fade/slide/scale an element in at tin and out at tout
+function anim(el, t, o) {
+  const { tin = -1, tout = 1e9, din = 0.4, dout = 0.25, dy = 40, dx = 0, sc = 0, outDy = -36, ease = 'out' } = o;
+  const pi = P(t, tin, din), po = P(t, tout, dout);
+  const ei = ease === 'back' ? E.back(pi) : E.out(pi);
+  const eo = E.inout(po);
+  const op = cl(pi * 1.6) * (1 - eo);
+  const s = sc ? (1 - sc) + sc * ei : 1;
+  el.style.opacity = op;
+  el.style.visibility = op <= 0.001 ? 'hidden' : 'visible';
+  el.style.transform = `translate(${dx * (1 - ei)}px,${dy * (1 - ei) + outDy * eo}px) scale(${s})`;
+}
+// show a scene between a and b; wipe=true enters bottom-up with the accent edge (needs #<id>edge)
+function scene(id, t, a, b, wipe) {
+  const el = $(id);
+  const start = wipe ? a - WIPE : a;
+  const vis = t >= start && t < b;
+  el.style.display = vis ? 'block' : 'none';
+  if (!vis) return false;
+  el.style.backgroundPosition = `0 ${(t * 10).toFixed(2)}px, 0 0, 0 0, 0 0`;
+  if (wipe) {
+    const p = E.inout(P(t, a - WIPE, WIPE));
+    el.style.clipPath = p < 1 ? `inset(${((1 - p) * 100).toFixed(3)}% 0 0 0)` : 'none';
+    const edge = $(id + 'edge');
+    if (edge) { edge.style.top = ((1 - p) * 1920 - 6) + 'px'; edge.style.opacity = p < 1 ? 1 : 0; }
+  }
+  return true;
+}
+
+// ---------- the reel: a pure function of t ----------
+function renderAt(t) {
+  if (scene('s1', t, 0, S9, false)) {
+    const settle = E.out(P(t, 0, 0.55));
+    $('s1h1').style.opacity = 1;                                   // hook card visible at frame 1
+    $('s1h1').style.transform = `translateY(${(1 - settle) * 18}px)`;
+    anim($('s1h2'), t, { tin: W.key - 0.15, din: 0.42, dy: 30, sc: 0.1, ease: 'back' });
+    const out = E.inout(P(t, S9 - WIPE, WIPE));
+    $('s1').style.transform = `translateY(${-70 * out}px)`;
+  }
+  if (scene('s9', t, S9, DUR + 1, true)) {
+    anim($('s9h1'), t, { tin: S9, din: 0.45, dy: 40 });
+    anim($('s9logo'), t, { tin: W.brand - 0.12, din: 0.45, dy: 30, sc: 0.1, ease: 'back' });
+    anim($('s9btn'), t, { tin: W.domain - 0.25, din: 0.45, dy: 40, sc: 0.12, ease: 'back' });
+    const press = hump(P(t, W.last + 0.3, 0.24));
+    $('kbtn').style.transform = `scale(${1 - 0.05 * press})`;
+    const rp = P(t, W.last + 0.3, 0.6), r = $('ripple');
+    r.style.opacity = rp > 0 && rp < 1 ? (0.9 * (1 - rp)).toFixed(3) : 0;
+    r.style.transform = `translate(${540 - 70}px,${720 + 65 - 70}px) scale(${0.4 + 2.6 * E.out(rp)})`;
+    anim($('s9sub'), t, { tin: W.last + 0.4, din: 0.45, dy: 26 });
+  }
+}
+
+// ---------- sound cues: files relative to <skill>/assets/sfx ----------
+const SFX = [];
+const add = (t, f, v) => SFX.push({ t: +t.toFixed(4), f, v });
+let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   // seeded: renders repeat exactly
+const key = (t, v) => add(t, `keyboard/keypress-${String(1 + Math.floor(rnd() * 32)).padStart(3, '0')}.wav`, v);
+add(W.key - 0.15, 'impact/impactSoft_heavy_003.ogg', 0.34);
+add(S9 - 0.02, 'impact/impactSoft_heavy_004.ogg', 0.38);
+add(W.brand - 0.12, 'impact/impactBell_heavy_000.ogg', 0.16);
+add(W.last + 0.3, 'ui/click2.ogg', 0.40);
+
+window.renderAt = renderAt;
+window.SFX = SFX;
+window.META = { B, FPS, DUR, frames: Math.round(DUR * FPS) };
+window.setGuides = on => { $('guides').style.display = on ? 'block' : 'none'; };
+renderAt(0);
+</script>
+</body>
+</html>

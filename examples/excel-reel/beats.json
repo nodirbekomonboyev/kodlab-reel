@@ -1,0 +1,312 @@
+{
+  "title": "Excel reel - voiceover",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationSec": 25.0
+  },
+  "vo": [
+    {
+      "start": 0.15,
+      "text": "Kuniga bir soat Excel sizga yiliga 9 million turadi.",
+      "tts": "Kuniga bir soat Eksel sizga yiliga to'qqiz million turadi.",
+      "end": 4.14,
+      "words": [
+        {
+          "w": "Kuniga",
+          "start": 0.15,
+          "end": 0.462
+        },
+        {
+          "w": "bir",
+          "start": 0.54,
+          "end": 0.696
+        },
+        {
+          "w": "soat",
+          "start": 0.774,
+          "end": 1.165
+        },
+        {
+          "w": "Eksel",
+          "start": 1.321,
+          "end": 1.633
+        },
+        {
+          "w": "sizga",
+          "start": 1.711,
+          "end": 2.179
+        },
+        {
+          "w": "yiliga",
+          "start": 2.335,
+          "end": 2.725
+        },
+        {
+          "w": "to'qqiz",
+          "start": 2.881,
+          "end": 3.272
+        },
+        {
+          "w": "million",
+          "start": 3.35,
+          "end": 3.584
+        },
+        {
+          "w": "turadi.",
+          "start": 3.662,
+          "end": 4.13
+        }
+      ]
+    },
+    {
+      "start": 4.18,
+      "text": "Hisoblaymiz. Bir soat, 22 ish kuni, 12 oy.",
+      "tts": "Hisoblaymiz. Bir soat, yigirma ikki ish kuni, o'n ikki oy.",
+      "end": 8.58,
+      "words": [
+        {
+          "w": "Hisoblaymiz.",
+          "start": 4.18,
+          "end": 5.164
+        },
+        {
+          "w": "Bir",
+          "start": 5.202,
+          "end": 5.316
+        },
+        {
+          "w": "soat,",
+          "start": 5.391,
+          "end": 5.997
+        },
+        {
+          "w": "yigirma",
+          "start": 6.073,
+          "end": 6.376
+        },
+        {
+          "w": "ikki",
+          "start": 6.489,
+          "end": 6.603
+        },
+        {
+          "w": "ish",
+          "start": 6.678,
+          "end": 6.83
+        },
+        {
+          "w": "kuni,",
+          "start": 6.905,
+          "end": 7.435
+        },
+        {
+          "w": "o'n",
+          "start": 7.473,
+          "end": 7.587
+        },
+        {
+          "w": "ikki",
+          "start": 7.738,
+          "end": 7.89
+        },
+        {
+          "w": "oy.",
+          "start": 7.965,
+          "end": 8.571
+        }
+      ]
+    },
+    {
+      "start": 8.621,
+      "text": "Jami 264 soat.",
+      "tts": "Jami ikki yuz oltmish to'rt soat.",
+      "end": 11.34,
+      "words": [
+        {
+          "w": "Jami",
+          "start": 8.621,
+          "end": 9.101
+        },
+        {
+          "w": "ikki",
+          "start": 9.181,
+          "end": 9.421
+        },
+        {
+          "w": "yuz",
+          "start": 9.501,
+          "end": 9.581
+        },
+        {
+          "w": "oltmish",
+          "start": 9.741,
+          "end": 10.061
+        },
+        {
+          "w": "to'rt",
+          "start": 10.141,
+          "end": 10.381
+        },
+        {
+          "w": "soat.",
+          "start": 10.461,
+          "end": 11.341
+        }
+      ]
+    },
+    {
+      "start": 11.494,
+      "text": "Oylik 6 million bo'lsa, bu 9 million.",
+      "tts": "Oylik olti million bo'lsa, bu to'qqiz million.",
+      "end": 14.83,
+      "words": [
+        {
+          "w": "Oylik",
+          "start": 11.494,
+          "end": 11.961
+        },
+        {
+          "w": "olti",
+          "start": 12.039,
+          "end": 12.272
+        },
+        {
+          "w": "million",
+          "start": 12.428,
+          "end": 12.583
+        },
+        {
+          "w": "bo'lsa,",
+          "start": 12.661,
+          "end": 13.245
+        },
+        {
+          "w": "bu",
+          "start": 13.284,
+          "end": 13.595
+        },
+        {
+          "w": "to'qqiz",
+          "start": 13.634,
+          "end": 13.984
+        },
+        {
+          "w": "million.",
+          "start": 14.373,
+          "end": 14.84
+        }
+      ]
+    },
+    {
+      "start": 14.89,
+      "text": "Besh xodimda 45 million.",
+      "tts": "Besh xodimda qirq besh million.",
+      "end": 17.37,
+      "words": [
+        {
+          "w": "Besh",
+          "start": 14.89,
+          "end": 15.13
+        },
+        {
+          "w": "xodimda",
+          "start": 15.21,
+          "end": 15.93
+        },
+        {
+          "w": "qirq",
+          "start": 15.97,
+          "end": 16.17
+        },
+        {
+          "w": "besh",
+          "start": 16.25,
+          "end": 16.41
+        },
+        {
+          "w": "million.",
+          "start": 16.49,
+          "end": 17.37
+        }
+      ]
+    },
+    {
+      "start": 17.503,
+      "text": "Dastur esa hisobotni o'zi tayyorlaydi.",
+      "end": 20.46,
+      "words": [
+        {
+          "w": "Dastur",
+          "start": 17.503,
+          "end": 17.903
+        },
+        {
+          "w": "esa",
+          "start": 17.983,
+          "end": 18.383
+        },
+        {
+          "w": "hisobotni",
+          "start": 18.463,
+          "end": 19.103
+        },
+        {
+          "w": "o'zi",
+          "start": 19.183,
+          "end": 19.343
+        },
+        {
+          "w": "tayyorlaydi.",
+          "start": 19.423,
+          "end": 20.543
+        }
+      ]
+    },
+    {
+      "start": 20.637,
+      "text": "Kuniga bir soatni qaytaring: kodlab.uz",
+      "tts": "Kuniga bir soatni qaytaring: Kodlab nuqta uz.",
+      "end": 24.31,
+      "words": [
+        {
+          "w": "Kuniga",
+          "start": 20.637,
+          "end": 21.037
+        },
+        {
+          "w": "bir",
+          "start": 21.117,
+          "end": 21.277
+        },
+        {
+          "w": "soatni",
+          "start": 21.357,
+          "end": 21.677
+        },
+        {
+          "w": "qaytaring:",
+          "start": 21.717,
+          "end": 22.597
+        },
+        {
+          "w": "Kodlab",
+          "start": 22.637,
+          "end": 23.197
+        },
+        {
+          "w": "nuqta",
+          "start": 23.277,
+          "end": 23.597
+        },
+        {
+          "w": "uz.",
+          "start": 23.677,
+          "end": 24.397
+        }
+      ]
+    }
+  ],
+  "voiceStatus": "elevenlabs:TX3LPaxmHKxFdv7VOQHJ"
+}

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Excel — Kodlab reel</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{--primary:#0b4f6c;--accent:#fca311;--ink:#072e3f;--text:#3d5663;--muted:#5b7380;--surface:#f2f6f8;--border:#e3eaee;--grid:#dde4ea;--red:#d64535;--green:#1f9d63;--tg:#2aabee;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#072e3f}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Onest,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.dark{background-color:#072e3f;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.4px),radial-gradient(900px 760px at 88% 14%,rgba(252,163,17,.17),transparent 62%),radial-gradient(1100px 900px at 0% 100%,rgba(11,79,108,.85),transparent 62%);background-size:44px 44px,100% 100%,100% 100%}
+.light{background-color:#fff;background-image:radial-gradient(rgba(7,46,63,.075) 2px,transparent 2.4px),radial-gradient(760px 640px at 8% 8%,rgba(126,192,216,.45),transparent 66%),radial-gradient(760px 640px at 96% 4%,rgba(252,163,17,.26),transparent 66%),radial-gradient(900px 600px at 50% 104%,rgba(214,232,239,.55),transparent 70%);background-size:40px 40px,100% 100%,100% 100%,100% 100%}
+.abs{position:absolute}
+.center{left:0;width:1080px;text-align:center}
+.edge{position:absolute;left:0;width:1080px;height:12px;background:linear-gradient(90deg,var(--accent),#ffc35a 50%,var(--accent));box-shadow:0 0 40px rgba(252,163,17,.7);z-index:9}
+svg.i{display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.white{color:#fff}.acc{color:var(--accent)}
+.h1{font-weight:700;font-size:104px;line-height:1.04;letter-spacing:-.035em}
+.h2{font-weight:700;font-size:84px;line-height:1.06;letter-spacing:-.03em}
+.pill{display:inline-flex;align-items:center;gap:16px;padding:14px 30px;border-radius:999px;font-weight:600;font-size:34px}
+.pill .dot{width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 7px rgba(252,163,17,.22)}
+.pill.on-dark{border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--accent)}
+.pill.on-light{border:2px solid var(--border);background:rgba(242,246,248,.92);color:var(--ink)}
+
+/* spreadsheet */
+.sheet{position:absolute;left:90px;width:760px;background:#fff;border:2px solid var(--grid);border-radius:28px;box-shadow:0 24px 60px rgba(7,46,63,.16);overflow:hidden}
+.fbar{display:flex;align-items:center;height:92px;border-bottom:2px solid var(--grid);background:#fafcfd}
+.fbar .ref{width:110px;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:32px;font-weight:500;color:var(--muted);border-right:2px solid var(--grid)}
+.fbar .fx{width:84px;text-align:center;font-family:var(--mono);font-style:italic;font-size:34px;color:#9fb0ba}
+.fbar .ftxt{font-family:var(--mono);font-size:38px;font-weight:500;color:var(--ink);white-space:pre}
+.fbar .cur{display:inline-block;width:4px;height:44px;background:var(--primary);margin-left:4px;vertical-align:middle}
+.cols{display:flex;height:58px;background:#f3f6f8;border-bottom:2px solid var(--grid);font-family:var(--mono);font-size:26px;color:#8aa0ab;font-weight:500}
+.cols div{display:flex;align-items:center;justify-content:center;border-right:2px solid var(--grid)}
+.row{display:flex;height:100px;border-bottom:2px solid var(--grid);position:relative}
+.row:last-child{border-bottom:none}
+.row .n{width:70px;flex:none;display:flex;align-items:center;justify-content:center;background:#f3f6f8;border-right:2px solid var(--grid);font-family:var(--mono);font-size:26px;color:#8aa0ab}
+.row .a{width:380px;flex:none;display:flex;align-items:center;padding-left:28px;font-size:40px;font-weight:500;color:var(--text);border-right:2px solid var(--grid)}
+.row .b{flex:1;display:flex;align-items:center;justify-content:flex-end;padding-right:30px;font-family:var(--mono);font-size:44px;font-weight:500;color:var(--ink);position:relative}
+.row.hd .a,.row.hd .b{font-family:Onest;font-size:32px;font-weight:600;color:var(--muted)}
+.sel{position:absolute;border:5px solid var(--primary);border-radius:4px;pointer-events:none;z-index:3;box-shadow:0 0 0 4px rgba(11,79,108,.12)}
+.sel::after{content:"";position:absolute;right:-9px;bottom:-9px;width:13px;height:13px;background:var(--primary);border:3px solid #fff}
+.tabs{display:flex;gap:6px;padding:0 0 0 70px;height:70px;align-items:flex-start;border-top:2px solid var(--grid);background:#f3f6f8}
+.tab{padding:12px 34px;font-size:30px;font-weight:600;color:#8aa0ab;border-radius:0 0 14px 14px}
+.tab.on{background:#fff;color:var(--primary);box-shadow:inset 0 5px 0 var(--primary)}
+.badge{display:inline-flex;align-items:center;gap:16px;padding:20px 32px;border-radius:24px;background:var(--ink);color:#fff;font-size:40px;font-weight:600;box-shadow:0 18px 40px rgba(7,46,63,.28)}
+.badge b{color:var(--accent);font-weight:700}
+.tag{font-family:Onest;font-size:24px;font-weight:600;color:var(--accent);background:rgba(252,163,17,.14);padding:4px 12px;border-radius:10px;margin-left:14px}
+
+/* hook typing sheet */
+.mini .row{height:84px}.mini .row .a{font-size:34px}.mini .row .b{font-size:36px}
+.watch{display:inline-flex;align-items:center;gap:16px;padding:16px 28px;border-radius:999px;background:rgba(214,69,53,.14);border:2px solid rgba(214,69,53,.4);color:#ff9d90;font-family:var(--mono);font-size:40px;font-weight:500}
+
+/* S4 people */
+.person{position:absolute;width:140px;text-align:center}
+.person .av{width:128px;height:128px;margin:0 auto;border-radius:50%;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:#cfe3ec}
+.person .m{margin-top:14px;font-size:32px;font-weight:700;color:var(--accent)}
+.total{font-family:var(--mono);font-weight:500;font-size:112px;letter-spacing:-.04em;color:#fff}
+.total small{font-family:Onest;font-size:52px;font-weight:600;color:#ff9d90;letter-spacing:0;margin-left:14px}
+
+/* S5 bot */
+.panel{background:#fff;border:2px solid var(--border);border-radius:34px;box-shadow:0 24px 60px rgba(7,46,63,.14)}
+.chat-head{display:flex;align-items:center;gap:22px;padding-bottom:24px;border-bottom:2px solid var(--border)}
+.avb{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#1a7fa0,var(--primary));display:flex;align-items:center;justify-content:center;color:#fff}
+.chat-head .nm{font-size:34px;font-weight:600}
+.chat-head .st{font-size:26px;font-weight:500;color:#22a06b;display:flex;align-items:center;gap:8px}
+.chat-head .st i{width:12px;height:12px;border-radius:50%;background:#22a06b;display:inline-block}
+.b-out{display:inline-block;background:var(--primary);color:#fff;border-radius:32px 32px 32px 10px;padding:24px 30px 18px;font-size:38px;font-weight:500;text-align:left}
+.file{display:flex;align-items:center;gap:18px;margin-top:16px;padding:16px 22px;border-radius:20px;background:rgba(255,255,255,.14);font-size:32px;font-weight:600}
+.meta{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px;font-size:26px;font-weight:500;color:rgba(255,255,255,.7)}
+.zero{display:inline-flex;align-items:center;gap:18px;padding:22px 36px;border-radius:999px;background:rgba(31,157,99,.12);border:3px solid rgba(31,157,99,.45);color:var(--green);font-size:48px;font-weight:700}
+
+/* S6 */
+.grad{background:linear-gradient(90deg,#0b4f6c,#1a86a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kbtn{display:inline-flex;align-items:center;gap:22px;padding:34px 66px;border-radius:999px;background:var(--accent);color:var(--ink);font-size:62px;font-weight:700;box-shadow:0 18px 50px rgba(252,163,17,.45)}
+.ksub{font-size:38px;font-weight:500;color:var(--text)}
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:99}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 HOOK -->
+  <section class="scene dark" id="s1">
+    <div class="abs h1 white" id="s1h1" style="left:90px;top:262px">Kuniga 1 soat Excel</div>
+    <div class="abs h1 acc" id="s1h2" style="left:90px;top:384px">= yiliga 9 mln so'm</div>
+    <div class="abs" id="s1watch" style="left:90px;top:540px"><span class="watch"><svg class="i" width="40" height="40" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg><span id="s1clock">00:00:00</span></span></div>
+    <div class="sheet mini" id="s1sheet" style="top:660px">
+      <div class="cols"><div style="width:70px"></div><div style="width:380px">A</div><div style="flex:1;border-right:none">B</div></div>
+      <div id="s1rows"></div>
+    </div>
+  </section>
+
+  <!-- S2 + S3 the calculation (one spreadsheet, two tabs) -->
+  <section class="scene light" id="s2">
+    <div class="edge" id="s2edge"></div>
+    <div class="abs" id="s2pill" style="left:90px;top:262px"><span class="pill on-light"><span class="dot"></span>O'zingiz ham tekshiring</span></div>
+    <div class="abs h2" id="s2h" style="left:90px;top:360px">Hisoblaymiz</div>
+    <div class="abs h2" id="s3h" style="left:90px;top:360px">Endi pul</div>
+    <div class="sheet" id="sheet" style="top:510px">
+      <div class="fbar"><div class="ref" id="ref">B2</div><div class="fx">fx</div><div class="ftxt" id="ftxt"></div><span class="cur" id="fcur"></span></div>
+      <div class="cols"><div style="width:70px"></div><div style="width:380px">A</div><div style="flex:1;border-right:none">B</div></div>
+      <div id="rows"></div>
+      <div class="tabs"><div class="tab" id="tab0">Vaqt</div><div class="tab" id="tab1">Pul</div></div>
+      <div class="sel" id="sel"></div>
+    </div>
+    <div class="abs" id="s2badge" style="left:90px;top:1300px"><span class="badge">≈ <b>1,5 oylik</b> ish vaqti</span></div>
+    <div class="abs" id="s3note" style="left:90px;top:1300px;font-size:30px;font-weight:500;color:var(--muted)">176 soat = 1 oylik ish vaqti (22 kun × 8 soat)</div>
+  </section>
+
+  <!-- S4 five employees -->
+  <section class="scene dark" id="s4">
+    <div class="edge" id="s4edge"></div>
+    <div class="abs h2 white" id="s4h" style="left:90px;top:300px">5 xodim bo'lsa?</div>
+    <div id="people"></div>
+    <div class="abs" id="s4tot" style="left:90px;top:790px"><div class="total" id="tot">0</div></div>
+    <div class="abs" id="s4lb" style="left:90px;top:930px;font-size:46px;font-weight:600;color:#b9cdd6">so'm · har yili · qo'l ishiga</div>
+  </section>
+
+  <!-- S5 automation -->
+  <section class="scene light" id="s5">
+    <div class="edge" id="s5edge"></div>
+    <div class="abs h2" id="s5h" style="left:90px;top:300px">Hisobot o'zi<br>tayyorlanadi</div>
+    <div class="abs panel" id="s5panel" style="left:90px;top:560px;width:760px;padding:30px 32px 34px">
+      <div class="chat-head">
+        <div class="avb"><svg class="i" width="38" height="38" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/></svg></div>
+        <div><div class="nm">Sizning botingiz</div><div class="st"><i></i>onlayn</div></div>
+      </div>
+      <div id="s5msg" style="margin-top:28px;transform-origin:0 100%"><div class="b-out">Kunlik hisobot tayyor<br>Avtomatik · 09:00
+        <div class="file"><svg class="i" width="38" height="38" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h8"/></svg>hisobot.xlsx</div>
+        <div class="meta">09:00</div></div></div>
+    </div>
+    <div class="abs" id="s5zero" style="left:90px;top:1180px"><span class="zero"><svg class="i" width="50" height="50" viewBox="0 0 24 24" style="stroke-width:3"><polyline points="20 6 9 17 4 12"/></svg>Qo'l ishi: 0 daqiqa</span></div>
+  </section>
+
+  <!-- S6 Kodlab CTA -->
+  <section class="scene light" id="s6">
+    <div class="edge" id="s6edge"></div>
+    <div class="abs center h1" id="s6h1" style="top:330px">Kuniga 1 soatni</div>
+    <div class="abs center h1" id="s6h2" style="top:446px"><span class="grad">qaytaring</span></div>
+    <svg class="abs" id="s6ul" style="left:300px;top:572px" width="480" height="40" viewBox="0 0 480 40"><path id="ulpath" d="M8 26 C 140 10, 340 8, 472 20" fill="none" stroke="#fca311" stroke-width="10" stroke-linecap="round"/></svg>
+    <div class="abs center" id="s6logo" style="top:760px"><img src="../assets/logo.svg" style="height:104px;display:inline-block"></div>
+    <div class="abs center" id="s6btn" style="top:920px"><span class="kbtn" id="kbtn">kodlab.uz</span></div>
+    <div class="abs center ksub" id="s6sub" style="top:1110px">Bepul konsultatsiya · 20 daqiqa</div>
+    <div class="abs" id="ripple" style="width:140px;height:140px;border-radius:50%;border:6px solid rgba(252,163,17,.9)"></div>
+  </section>
+
+  <div id="guides">
+    <div style="position:absolute;left:0;top:0;width:1080px;height:250px;background:rgba(255,0,80,.28)"></div>
+    <div style="position:absolute;left:0;top:1440px;width:1080px;height:480px;background:rgba(255,0,80,.28)"></div>
+    <div style="position:absolute;left:850px;top:960px;width:230px;height:480px;background:rgba(255,0,80,.28)"></div>
+  </div>
+</div>
+
+<script>
+const B = 60 / 114.84, FPS = 30, DUR = 25.0, WIPE = B / 2;
+const S2 = 8 * B, S3 = 22 * B, S4 = 28.5 * B, S5 = 33.5 * B, S6 = 39.5 * B;
+// word times from the ElevenLabs alignment (voice/beats.json)
+const W = { eksel: 1.32, sizga: 1.71, yiliga: 2.33, tqqiz: 2.88, hisob: 4.18, bir: 5.20, yigirma: 6.07, on: 7.47, oy: 7.96,
+  jami: 8.62, ikkiyuz: 9.18, soat: 10.46, oylik: 11.49, olti: 12.04, bu: 13.28, tqqiz2: 13.63, besh: 14.89, qirq: 15.97,
+  dastur: 17.50, hisobotni: 18.46, tayyor: 19.42, kuniga: 20.64, qayt: 21.72, kodlab: 22.64, nuqta: 23.28, uz: 23.68 };
+const $ = id => document.getElementById(id);
+const cl = x => Math.max(0, Math.min(1, x));
+const P = (t, a, d) => cl((t - a) / d);
+const E = {
+  out: p => 1 - Math.pow(1 - p, 3),
+  inout: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  back: p => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); }
+};
+const hump = p => Math.sin(Math.PI * cl(p));
+const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+function anim(el, t, o) {
+  const { tin = -1, tout = 1e9, din = 0.4, dout = 0.25, dy = 40, dx = 0, sc = 0, outDy = -36, ease = 'out' } = o;
+  const pi = P(t, tin, din), po = P(t, tout, dout);
+  const ei = ease === 'back' ? E.back(pi) : E.out(pi);
+  const eo = E.inout(po);
+  const op = cl(pi * 1.6) * (1 - eo);
+  const s = sc ? (1 - sc) + sc * ei : 1;
+  el.style.opacity = op;
+  el.style.visibility = op <= 0.001 ? 'hidden' : 'visible';
+  el.style.transform = `translate(${dx * (1 - ei)}px,${dy * (1 - ei) + outDy * eo}px) scale(${s})`;
+}
+function scene(id, t, a, b, wipe) {
+  const el = $(id);
+  const start = wipe ? a - WIPE : a;
+  const vis = t >= start && t < b;
+  el.style.display = vis ? 'block' : 'none';
+  if (!vis) return false;
+  el.style.backgroundPosition = `0 ${(t * 10).toFixed(2)}px, 0 0, 0 0, 0 0`;
+  if (wipe) {
+    const p = E.inout(P(t, a - WIPE, WIPE));
+    el.style.clipPath = p < 1 ? `inset(${((1 - p) * 100).toFixed(3)}% 0 0 0)` : 'none';
+    const edge = $(id + 'edge');
+    if (edge) { edge.style.top = ((1 - p) * 1920 - 6) + 'px'; edge.style.opacity = p < 1 ? 1 : 0; }
+  }
+  return true;
+}
+function mkRow(parent, n, a, cls) {
+  const r = document.createElement('div'); r.className = 'row' + (cls ? ' ' + cls : '');
+  r.innerHTML = `<div class="n">${n}</div><div class="a">${a}</div><div class="b"></div>`;
+  parent.appendChild(r); return r;
+}
+// typing helper: how many characters of `s` are visible at time t
+const typed = (s, t, t0, dt) => s.slice(0, Math.max(0, Math.min(s.length, Math.floor((t - t0) / dt) + 1)));
+
+// ---------- S1 hook: someone types a report by hand ----------
+const HOOK_ROWS = [["Sotuv, 1-filial", "4 820 000"], ["Sotuv, 2-filial", "3 115 500"], ["Qaytarilgan", "212 000"], ["Kassa farqi", "18 400"], ["Jami", "7 741 100"]];
+const s1rows = HOOK_ROWS.map(([a], k) => mkRow($('s1rows'), k + 1, a));
+const HOOK_DT = 0.075, HOOK_T0 = [0.0, 0.62, 1.30, 1.80, 2.30];
+
+// ---------- S2/S3 the sheet ----------
+const TIME_ROWS = [["Ko'rsatkich", "Qiymat", "hd"], ["Kuniga, soat", ""], ["Ish kuni / oy", ""], ["Oylar", ""], ["Yiliga, soat", ""]];
+const MONEY_ROWS = [["Ko'rsatkich", "Qiymat", "hd"], ["Yiliga, soat", "264"], ["Oylik maosh <span class=\"tag\">misol</span>", ""], ["1 soat narxi", ""], ["Yiliga qo'l ishi", ""]];
+const rows = [];
+for (let k = 0; k < 5; k++) rows.push(mkRow($('rows'), k + 1, '', ''));
+const ROW_Y = k => 92 + 58 + 100 * k;          // top of row k inside the sheet
+const COL_B_X = 70 + 380;                        // left of column B
+
+// timeline of the sheet: cell values and formula bar per time
+const F1 = '=B2*B3*B4', F2 = '=B2*B3/176';
+const T_F1 = W.oy + 0.12, T_ENTER1 = W.jami - 0.02;
+const T_F2 = W.bu - 0.30, T_ENTER2 = W.tqqiz2 - 0.02;
+function sheetState(t) {
+  const money = t >= S3;
+  const R = money ? MONEY_ROWS : TIME_ROWS;
+  const vals = R.map(r => r[1]);
+  let sel = 1, ftxt = '', typing = false, flash = -1, fp = 0;
+  if (!money) {
+    if (t >= W.bir - 0.05) { vals[1] = '1'; sel = 1; ftxt = '1'; }
+    if (t >= W.yigirma - 0.05) { vals[2] = '22'; sel = 2; ftxt = '22'; }
+    if (t >= W.on - 0.05) { vals[3] = '12'; sel = 3; ftxt = '12'; }
+    if (t >= T_F1) { sel = 4; ftxt = typed(F1, t, T_F1, 0.045); typing = t < T_ENTER1; vals[4] = ftxt; }
+    if (t >= T_ENTER1) {
+      const p = E.out(P(t, T_ENTER1, W.soat - T_ENTER1));
+      vals[4] = fmt(264 * p); flash = 4; fp = P(t, T_ENTER1, 0.5); ftxt = F1;
+    }
+  } else {
+    sel = 2; ftxt = '';
+    if (t >= W.olti - 0.05) { vals[2] = '6 000 000'; ftxt = '6000000'; }
+    if (t >= W.olti + 0.55) { vals[3] = '34 091'; sel = 3; ftxt = '=B3/176'; }
+    if (t >= T_F2) { sel = 4; ftxt = typed(F2, t, T_F2, 0.03); typing = t < T_ENTER2; vals[4] = ftxt; }
+    if (t >= T_ENTER2) {
+      const p = E.out(P(t, T_ENTER2, 0.7));
+      vals[4] = fmt(9000000 * p); flash = 4; fp = P(t, T_ENTER2, 0.5); ftxt = F2;
+    }
+  }
+  return { R, vals, sel, ftxt, typing, flash, fp, money };
+}
+
+// ---------- S4 people ----------
+const PEOPLE_X = [90, 245, 400, 555, 710];
+(function () {
+  const box = $('people');
+  for (let k = 0; k < 5; k++) {
+    const d = document.createElement('div'); d.className = 'person'; d.id = 'p' + k;
+    d.style.left = (PEOPLE_X[k] - 5) + 'px'; d.style.top = '480px';
+    d.innerHTML = `<div class="av"><svg class="i" width="66" height="66" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div><div class="m">9 mln</div>`;
+    box.appendChild(d);
+  }
+})();
+const P_T = k => W.besh + 0.12 + 0.17 * k;
+
+function renderAt(t) {
+  // ---------- S1 ----------
+  if (scene('s1', t, 0, S2, false)) {
+    const settle = E.out(P(t, 0, 0.55));
+    $('s1h1').style.opacity = 1;
+    $('s1h1').style.transform = `translateY(${(1 - settle) * 18}px)`;
+    anim($('s1h2'), t, { tin: W.tqqiz - 0.15, din: 0.42, dy: 30, sc: 0.1, ease: 'back' });
+    anim($('s1watch'), t, { tin: 0.05, din: 0.4, dx: -40, dy: 0 });
+    // stopwatch races: 4 s on screen = a whole hour of work
+    const secs = Math.min(3600, (t / 3.9) * 3600);
+    const h = Math.floor(secs / 3600), m = Math.floor(secs / 60) % 60, s = Math.floor(secs) % 60;
+    $('s1clock').textContent = [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+    const rise = E.out(P(t, 0, 0.6));
+    $('s1sheet').style.transform = `translateY(${(1 - rise) * 120}px)`;
+    $('s1sheet').style.opacity = cl(rise * 1.5);
+    for (let k = 0; k < 5; k++) {
+      const v = typed(HOOK_ROWS[k][1], t, HOOK_T0[k], HOOK_DT);
+      const cur = t >= HOOK_T0[k] && v.length < HOOK_ROWS[k][1].length;
+      s1rows[k].querySelector('.b').innerHTML = (t >= HOOK_T0[k] ? v : '') + (cur ? '<span style="display:inline-block;width:4px;height:40px;background:#0b4f6c;margin-left:4px"></span>' : '');
+      s1rows[k].style.background = cur ? 'rgba(11,79,108,.06)' : '';
+    }
+    const out = E.inout(P(t, S2 - WIPE, WIPE));
+    $('s1').style.transform = `translateY(${-70 * out}px)`;
+  }
+
+  // ---------- S2/S3 sheet ----------
+  if (scene('s2', t, S2, S4, true)) {
+    const st = sheetState(t);
+    anim($('s2pill'), t, { tin: S2, din: 0.4, dy: 24 });
+    anim($('s2h'), t, { tin: S2 + 0.05, din: 0.42, dy: 30, tout: S3 - 0.3, dout: 0.25 });
+    anim($('s3h'), t, { tin: S3 - 0.05, din: 0.42, dy: 30 });
+    anim($('sheet'), t, { tin: S2 + 0.1, din: 0.5, dy: 80, sc: 0.04 });
+    $('tab0').classList.toggle('on', !st.money); $('tab1').classList.toggle('on', st.money);
+    // tab switch: rows slide in from the right
+    const sw = st.money ? E.out(P(t, S3, 0.35)) : 1;
+    for (let k = 0; k < 5; k++) {
+      const [a, , cls] = st.R[k];
+      const r = rows[k];
+      r.className = 'row' + (cls ? ' ' + cls : '');
+      r.querySelector('.a').innerHTML = a;
+      const b = r.querySelector('.b');
+      b.textContent = st.vals[k];
+      const isRes = k === 4 && st.flash === 4;
+      b.style.color = isRes && st.money ? 'var(--red)' : 'var(--ink)';
+      b.style.fontWeight = isRes ? '700' : '500';
+      r.style.background = isRes ? `rgba(${st.money ? '214,69,53' : '252,163,17'},${(0.10 + 0.18 * hump(st.fp)).toFixed(3)})` : '';
+      r.style.transform = `translateX(${(1 - sw) * 60}px)`;
+      r.style.opacity = st.money ? cl(sw * 1.4) : 1;
+    }
+    $('ref').textContent = 'B' + (st.sel + 1);
+    $('ftxt').textContent = st.ftxt;
+    $('fcur').style.opacity = st.typing || Math.floor(t / 0.4) % 2 === 0 ? 1 : 0;
+    const sel = $('sel');
+    sel.style.left = (COL_B_X - 2) + 'px'; sel.style.top = (ROW_Y(st.sel) - 2) + 'px';
+    sel.style.width = (760 - COL_B_X) + 'px'; sel.style.height = '104px';
+    const pulse = st.flash === 4 ? hump(st.fp) : 0;
+    $('sheet').style.boxShadow = `0 24px 60px rgba(7,46,63,.16), 0 0 ${70 * pulse}px rgba(252,163,17,${0.5 * pulse})`;
+    anim($('s2badge'), t, { tin: W.soat + 0.1, din: 0.42, dy: 30, sc: 0.1, ease: 'back', tout: S3 - 0.3, dout: 0.25 });
+    anim($('s3note'), t, { tin: W.olti + 0.6, din: 0.4, dy: 20 });
+    const out = E.inout(P(t, S4 - WIPE, WIPE));
+    $('s2').style.transform = `translateY(${-70 * out}px)`;
+  }
+
+  // ---------- S4 five people ----------
+  if (scene('s4', t, S4, S5, true)) {
+    anim($('s4h'), t, { tin: S4, din: 0.42, dy: 30 });
+    for (let k = 0; k < 5; k++) anim($('p' + k), t, { tin: P_T(k), din: 0.4, dy: 40, sc: 0.25, ease: 'back' });
+    const cp = E.out(P(t, W.qirq - 0.25, 0.8));
+    $('tot').innerHTML = fmt(45000000 * cp);
+    anim($('s4tot'), t, { tin: W.qirq - 0.3, din: 0.4, dy: 30 });
+    const sc = 1 + 0.06 * hump(P(t, W.qirq + 0.55, 0.4));
+    $('tot').style.transform = `scale(${sc})`; $('tot').style.transformOrigin = '0 50%';
+    $('tot').style.color = cp >= 1 ? '#ff9d90' : '#fff';
+    anim($('s4lb'), t, { tin: W.qirq + 0.2, din: 0.4, dy: 24 });
+    const out = E.inout(P(t, S5 - WIPE, WIPE));
+    $('s4').style.transform = `translateY(${-70 * out}px)`;
+  }
+
+  // ---------- S5 automation ----------
+  if (scene('s5', t, S5, S6, true)) {
+    anim($('s5h'), t, { tin: S5, din: 0.42, dy: 30 });
+    anim($('s5panel'), t, { tin: S5 + 0.12, din: 0.5, dy: 70, sc: 0.04 });
+    anim($('s5msg'), t, { tin: W.hisobotni - 0.1, din: 0.42, dy: 24, sc: 0.12, ease: 'back' });
+    anim($('s5zero'), t, { tin: W.tayyor - 0.05, din: 0.42, dy: 30, sc: 0.12, ease: 'back' });
+    const out = E.inout(P(t, S6 - WIPE, WIPE));
+    $('s5').style.transform = `translateY(${-70 * out}px)`;
+  }
+
+  // ---------- S6 CTA ----------
+  if (scene('s6', t, S6, DUR + 1, true)) {
+    anim($('s6h1'), t, { tin: S6, din: 0.45, dy: 40 });
+    anim($('s6h2'), t, { tin: W.qayt - 0.15, din: 0.45, dy: 40, sc: 0.08, ease: 'back' });
+    const ul = $('ulpath'), L = 480;
+    const up = E.inout(P(t, W.qayt + 0.15, 0.5));
+    ul.style.strokeDasharray = L; ul.style.strokeDashoffset = (L * (1 - up)).toFixed(2);
+    $('s6ul').style.opacity = up > 0 ? 1 : 0;
+    anim($('s6logo'), t, { tin: W.kodlab - 0.12, din: 0.45, dy: 30, sc: 0.1, ease: 'back' });
+    anim($('s6btn'), t, { tin: W.nuqta - 0.25, din: 0.45, dy: 40, sc: 0.12, ease: 'back' });
+    const press = hump(P(t, W.uz + 0.3, 0.24));
+    $('kbtn').style.transform = `scale(${1 - 0.05 * press})`;
+    const rp = P(t, W.uz + 0.3, 0.6);
+    const r = $('ripple');
+    r.style.opacity = rp > 0 && rp < 1 ? (0.9 * (1 - rp)).toFixed(3) : 0;
+    r.style.transform = `translate(${540 - 70}px,${920 + 65 - 70}px) scale(${0.4 + 2.6 * E.out(rp)})`;
+    anim($('s6sub'), t, { tin: W.uz + 0.4, din: 0.45, dy: 26 });
+  }
+}
+
+// ---------- sound cues (single source of truth for the mix) ----------
+const SFX = [];
+const add = (t, f, v) => SFX.push({ t: +t.toFixed(4), f, v });
+let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const key = (t, v) => add(t, `keyboard/keypress-${String(1 + Math.floor(rnd() * 32)).padStart(3, '0')}.wav`, v);
+// hook: hand typing
+for (let k = 0; k < 5; k++) { const s = HOOK_ROWS[k][1]; for (let c = 0; c < s.length; c++) if (s[c] !== ' ') key(HOOK_T0[k] + c * HOOK_DT, 0.07 + 0.04 * rnd()); }
+add(W.tqqiz - 0.15, 'impact/impactSoft_heavy_003.ogg', 0.34);
+add(S2 - 0.02, 'impact/impactSoft_medium_003.ogg', 0.32);
+for (const tt of [W.bir, W.yigirma, W.on]) { key(tt - 0.05, 0.14); add(tt + 0.08, 'interface/click_003.ogg', 0.22); }
+for (let c = 0; c < F1.length; c++) key(T_F1 + c * 0.045, 0.10 + 0.05 * rnd());
+add(T_ENTER1, 'interface/click_003.ogg', 0.40);
+add(W.soat + 0.1, 'impact/impactBell_heavy_000.ogg', 0.16);
+add(S3, 'interface/switch_002.ogg', 0.30);
+for (let c = 0; c < 7; c++) key(W.olti - 0.05 + c * 0.04, 0.10);
+for (let c = 0; c < F2.length; c++) key(T_F2 + c * 0.03, 0.10 + 0.05 * rnd());
+add(T_ENTER2, 'interface/click_003.ogg', 0.40);
+add(T_ENTER2 + 0.05, 'impact/impactSoft_heavy_004.ogg', 0.30);
+add(S4 - 0.02, 'impact/impactSoft_heavy_003.ogg', 0.36);
+for (let k = 0; k < 5; k++) add(P_T(k), 'casino/chip-lay-1.ogg', 0.24);
+add(W.qirq + 0.5, 'impact/impactBell_heavy_000.ogg', 0.20);
+add(S5 - 0.02, 'impact/impactSoft_medium_003.ogg', 0.32);
+add(W.hisobotni - 0.1, 'impact/impactSoft_medium_002.ogg', 0.26);
+add(W.tayyor - 0.05, 'interface/bong_001.ogg', 0.24);
+add(S6 - 0.02, 'impact/impactSoft_heavy_004.ogg', 0.38);
+add(W.kodlab - 0.12, 'impact/impactBell_heavy_000.ogg', 0.16);
+add(W.uz + 0.3, 'ui/click2.ogg', 0.40);
+
+window.renderAt = renderAt;
+window.SFX = SFX;
+window.META = { B, FPS, DUR, frames: Math.round(DUR * FPS) };
+window.setGuides = on => { $('guides').style.display = on ? 'block' : 'none'; };
+renderAt(0);
+</script>
+</body>
+</html>

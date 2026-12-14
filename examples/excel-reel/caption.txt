@@ -1,0 +1,13 @@
+Excel'dagi qaysi ishingiz qo'lda qilinadi? Direktga yozing, avtomatlashtirish mumkinmi, bepul aytamiz.
+
+Hisob oddiy: kuniga 1 soat × 22 ish kuni × 12 oy = 264 soat. Bu 1,5 oylik ish vaqti.
+
+Oylik maosh 6 million so'm bo'lsa (misol), shu soatlarga yiliga 9 million so'm to'lanadi. 5 xodimda 45 million.
+
+O'zingiz hisoblab ko'ring: kunlik soat × 264 × oylik ÷ 176.
+
+Kunlik Excel hisoboti, filiallar bo'yicha sotuv, kassa farqi kabi takroriy ishlarni dastur yoki Telegram bot o'zi bajara oladi. Avval tinglaymiz, keyin taklif beramiz.
+
+#excel #avtomatlashtirish #biznes #kodlab
+
+Musiqa: Sascha Ende, "Happy Beats Business Moves Vol. 9" (ende.app), CC BY 4.0

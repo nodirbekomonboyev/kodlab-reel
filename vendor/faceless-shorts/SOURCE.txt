@@ -1,0 +1,8 @@
+Source:   faceless shorts creator by Hasan Aboul Hasan, https://github.com/hassancs91  (tools/gen_voice.py)
+Licence:  MIT (LICENSE in this folder)
+Changes for kodlab-reel (each marked "kodlab-reel:" in the file):
+  - the API key is looked up in the environment, then $KODLAB_REEL_ENV, <skill>/.env,
+    ~/.kodlab-reel/.env (upstream reads only <repo>/.env)
+  - ffmpeg/ffprobe are found on PATH or in %LOCALAPPDATA%\Microsoft\WinGet\Links
+  - ROOT uses realpath, and printed paths are absolute (relpath fails across drives)
+Everything else, including the cache key and the word-timing output, is unchanged.
